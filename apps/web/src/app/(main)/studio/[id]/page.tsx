@@ -186,10 +186,12 @@ export default function Editor() {
                   <span className="w-8 shrink-0 font-mono text-text1">#{i + 1}</span>
                   <input className="input min-w-0 flex-1 basis-48" placeholder="https://www.youtube.com/watch?v=…" value={t.youtubeUrl} onChange={(e) => setTrack(i, { youtubeUrl: e.target.value })} />
                   <span title={vid ? "YouTube ID detected" : "URL not recognized"} className={vid ? "text-accent2" : "text-accent"}>{vid ? "✓" : "✗"}</span>
-                  <button className="btn btn-ghost" aria-label="Move up" onClick={() => move(i, -1)}>↑</button>
-                  <button className="btn btn-ghost" aria-label="Move down" onClick={() => move(i, 1)}>↓</button>
-                  <button className="btn btn-ghost" aria-label="Duplicate" onClick={() => setForm((f) => ({ ...f, tracks: [...f.tracks.slice(0, i + 1), { ...t, key: uid() }, ...f.tracks.slice(i + 1)] }))}>⧉</button>
-                  <button className="btn btn-ghost" aria-label="Delete" disabled={form.tracks.length === 1} onClick={() => setForm((f) => ({ ...f, tracks: f.tracks.filter((_, j) => j !== i) }))}>🗑</button>
+                  <div className="flex w-full shrink-0 items-center justify-end gap-2 sm:w-auto">
+                    <button className="btn btn-ghost" aria-label="Move up" onClick={() => move(i, -1)}>↑</button>
+                    <button className="btn btn-ghost" aria-label="Move down" onClick={() => move(i, 1)}>↓</button>
+                    <button className="btn btn-ghost" aria-label="Duplicate" onClick={() => setForm((f) => ({ ...f, tracks: [...f.tracks.slice(0, i + 1), { ...t, key: uid() }, ...f.tracks.slice(i + 1)] }))}>⧉</button>
+                    <button className="btn btn-ghost" aria-label="Delete" disabled={form.tracks.length === 1} onClick={() => setForm((f) => ({ ...f, tracks: f.tracks.filter((_, j) => j !== i) }))}>🗑</button>
+                  </div>
                 </div>
                 <div className="grid min-w-0 gap-3 sm:grid-cols-2 md:grid-cols-[minmax(0,1fr)_90px_90px_110px]">
                   <input className="input" placeholder="Title shown at reveal" value={t.displayTitle} onChange={(e) => setTrack(i, { displayTitle: e.target.value })} />
