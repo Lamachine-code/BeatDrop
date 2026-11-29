@@ -83,13 +83,11 @@ export function Header() {
         </div>
       </div>
 
-      {(
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className={`border-t border-white/5 bg-bg0 px-3 py-3 md:hidden ${menuOpen ? "block" : "hidden"}`}>
+      <nav id="mobile-navigation" aria-label="Mobile navigation" className={`border-t border-white/5 bg-bg0 px-3 py-3 md:hidden ${menuOpen ? "block" : "hidden"}`}>
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navLinks(true)}
           </div>
-        </nav>
-      )}
+      </nav>
     </header>
   );
 }
