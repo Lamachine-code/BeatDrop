@@ -124,8 +124,8 @@ function Dashboard() {
       </div>
       {Status}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
-        <div className="space-y-4">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="min-w-0 space-y-4">
           <section className="panel space-y-4">
             <div className="flex min-w-0 flex-wrap items-center gap-4 sm:gap-6">
               <div className="grid size-24 shrink-0 place-items-center rounded-full sm:size-28 border-4 border-bg2 font-mono text-4xl tabular-nums" style={{ borderColor: inRound && remaining <= 5 && snap.state === "PLAYING" ? "var(--color-accent)" : undefined }}>
@@ -170,7 +170,7 @@ function Dashboard() {
               <div className="flex flex-wrap items-center gap-2">
                 <button className="chip" data-on={s.transition === "manual"} onClick={() => send("host:settings.update", { transition: "manual" })}>Manual</button>
                 <button className="chip" data-on={s.transition === "auto"} onClick={() => send("host:settings.update", { transition: "auto" })}>Auto</button>
-                <select className="input w-auto" value={s.autoDelaySec} onChange={(e) => send("host:settings.update", { autoDelaySec: +e.target.value })}>
+                <select className="input !w-auto max-w-full" value={s.autoDelaySec} onChange={(e) => send("host:settings.update", { autoDelaySec: +e.target.value })}>
                   {[5, 8, 12, 20].map((n) => <option key={n} value={n}>{n} s</option>)}
                 </select>
               </div>
@@ -211,7 +211,7 @@ function Dashboard() {
           </section>
         </div>
 
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <section className="panel">
             <h2 className="mb-3 font-display text-2xl tracking-wide">Leaderboard</h2>
             {snap.leaderboard.length === 0 && <p className="text-sm text-text1">No points yet.</p>}
