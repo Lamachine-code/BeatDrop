@@ -51,8 +51,8 @@ export default function Studio() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-5xl">My music quizzes</h1>
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="font-display text-4xl sm:text-5xl">My music quizzes</h1>
         <Link href="/studio/new" className="btn btn-primary">+ New music quiz</Link>
       </div>
 
