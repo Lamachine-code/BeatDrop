@@ -54,12 +54,12 @@ export default function Home() {
         <section className={`relative overflow-hidden rounded-2xl bg-gradient-to-br p-8 md:p-12 ${GRADIENTS[hero.category] ?? GRADIENTS.other}`}>
           <div className="absolute inset-0 bg-gradient-to-t from-bg0/90 via-bg0/30 to-transparent" />
           <div className="relative max-w-2xl space-y-4">
-            <h1 className="font-display text-6xl leading-none md:text-8xl">{hero.title}</h1>
+            <h1 className="break-words font-display text-5xl leading-none sm:text-6xl md:text-8xl">{hero.title}</h1>
             {hero.description && <p className="text-white/85">{hero.description}</p>}
-            <p className="flex items-center gap-3 text-sm text-white/80">
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/80">
               {hero.trackCount} tracks · {hero.language} · <Dots n={hero.difficulty} /> · {hero.playsCount} plays
             </p>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <Link href={`/live?playlist=${hero.id}`} className="btn btn-primary">▶ Start live</Link>
               <Link href={`/b/${hero.id}`} className="btn">Details</Link>
             </div>
