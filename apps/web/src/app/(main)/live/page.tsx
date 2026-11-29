@@ -112,7 +112,7 @@ function Dashboard() {
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-4 rounded-xl bg-bg1 px-5 py-3">
         <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold" style={{ animation: "pulse-ring 2s infinite" }}>● LIVE</span>
-        <h1 className="font-display text-3xl">{snap.playlistTitle}</h1>
+        <h1 className="min-w-0 break-words font-display text-2xl sm:text-3xl">{snap.playlistTitle}</h1>
         <span className="text-text1">Track {Math.max(snap.index + 1, 0)} / {snap.total}</span>
         <span className="rounded-full bg-bg2 px-3 py-1 text-sm">{PHASE_LABEL[snap.state]}</span>
         <div className="flex-1" />
@@ -194,11 +194,11 @@ function Dashboard() {
             <section className="panel space-y-2">
               <div className="text-sm text-text1">Test chat (simulate viewers without a Twitch live stream)</div>
               <form
-                className="flex gap-2"
+                className="flex flex-wrap gap-2"
                 onSubmit={(e) => { e.preventDefault(); if (chatText.trim()) { send("host:fakechat", { name: chatName || "viewer_test", text: chatText }); setChatText(""); } }}
               >
-                <input className="input w-40" value={chatName} onChange={(e) => setChatName(e.target.value)} aria-label="Username" />
-                <input className="input" placeholder="Type an answer…" value={chatText} onChange={(e) => setChatText(e.target.value)} aria-label="Message" />
+                <input className="input min-w-0 w-full sm:w-40" value={chatName} onChange={(e) => setChatName(e.target.value)} aria-label="Username" />
+                <input className="input min-w-0 flex-1" placeholder="Type an answer…" value={chatText} onChange={(e) => setChatText(e.target.value)} aria-label="Message" />
                 <button className="btn" type="submit">Send</button>
               </form>
             </section>
@@ -245,9 +245,9 @@ function Dashboard() {
 function ToastList() {
   const toasts = useLive((s) => s.toasts).filter((t) => t.level !== "ok");
   return (
-    <div className="fixed bottom-4 right-4 z-50 space-y-2" role="status" aria-live="polite">
+    <div className="fixed bottom-4 right-4 z-50 max-w-[calc(100vw-2rem)] space-y-2" role="status" aria-live="polite">
       {toasts.map((t) => (
-        <div key={t.id} className={`rounded-lg px-4 py-2 text-sm shadow-lg ${t.level === "error" ? "bg-accent text-white" : t.level === "warn" ? "bg-gold text-black" : "bg-bg2"}`}>{t.text}</div>
+        <div key={t.id} className={`break-words rounded-lg px-4 py-2 text-sm shadow-lg ${t.level === "error" ? "bg-accent text-white" : t.level === "warn" ? "bg-gold text-black" : "bg-bg2"}`}>{t.text}</div>
       ))}
     </div>
   );
