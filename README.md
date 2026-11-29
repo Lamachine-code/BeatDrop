@@ -250,12 +250,9 @@ Categories: `cartoon`, `movie`, `videogame`, `anime`, `series`, `pop`, `other`. 
 
 ## 14. Deployment
 
-* **Frontend**: Vercel (`apps/web`, environment variable `NEXT_PUBLIC_REALTIME_URL`).
-* **Realtime server**: Fly.io / Railway (long-lived process, not serverless): `pnpm --filter @beatdrop/realtime start` (run via `tsx`). Set `NODE_ENV=production` (`Secure` cookies).
-* **PostgreSQL**: Neon or similar; run `pnpm db:push` against the production `DATABASE_URL`.
-* Update `WEB_URL`, `PUBLIC_API_URL`, and the **redirect URI** in the Twitch console (`[https://api.example.com/auth/twitch/callback](https://api.example.com/auth/twitch/callback)`). Set `ALLOW_FAKE_CHAT=false`.
+The current production deployment uses a single Render Docker Web Service. The authoritative deployment instructions, required environment variables, health check, and post-deploy validation steps are maintained in [`docs/deployment-render.md`](docs/deployment-render.md).
 
----
+Production source branch: `main` after the promotion from `development` is complete. Do not change Render's branch until the promotion PR has been reviewed and merged.
 
 ## 15. Troubleshooting
 
