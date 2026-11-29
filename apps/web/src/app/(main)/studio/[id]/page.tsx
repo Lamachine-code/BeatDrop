@@ -130,10 +130,10 @@ export default function Editor() {
   if (!isNew && data && !data.isOwner) return <div className="panel">You do not own this music quiz. You can duplicate it from its page.</div>;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center gap-3">
+    <div className="min-w-0 space-y-6">
+      <div className="flex min-w-0 flex-wrap items-center gap-3">
         <Link href="/studio" className="text-text1 hover:text-white">← Back</Link>
-        <h1 className="flex-1 font-display text-4xl">{isNew ? "New music quiz" : "Edit"}</h1>
+        <h1 className="min-w-0 flex-1 break-words font-display text-3xl sm:text-4xl">{isNew ? "New music quiz" : "Edit"}</h1>
         {!isNew && <Link href={`/live?playlist=${id}`} className="btn">▶ Live</Link>}
         <button className="btn btn-primary" disabled={saving} onClick={save}>{saving ? "Saving…" : "Save"}</button>
       </div>
@@ -144,8 +144,8 @@ export default function Editor() {
         </ul>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-[320px_1fr]">
-        <section className="panel h-fit space-y-3">
+      <div className="grid min-w-0 gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
+        <section className="panel h-fit min-w-0 space-y-3">
           <label className="block space-y-1 text-sm text-text1">Title
             <input className="input" value={form.title} onChange={(e) => set("title", e.target.value)} maxLength={80} />
           </label>
@@ -177,12 +177,12 @@ export default function Editor() {
           </label>
         </section>
 
-        <section className="space-y-4">
+        <section className="min-w-0 space-y-4">
           {form.tracks.map((t, i) => {
             const vid = extractYoutubeId(t.youtubeUrl);
             return (
-              <div key={t.key} className="panel space-y-3">
-                <div className="flex flex-wrap items-center gap-2">
+              <div key={t.key} className="panel min-w-0 space-y-3">
+                <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <span className="w-8 shrink-0 font-mono text-text1">#{i + 1}</span>
                   <input className="input min-w-0 flex-1 basis-48" placeholder="https://www.youtube.com/watch?v=…" value={t.youtubeUrl} onChange={(e) => setTrack(i, { youtubeUrl: e.target.value })} />
                   <span title={vid ? "YouTube ID detected" : "URL not recognized"} className={vid ? "text-accent2" : "text-accent"}>{vid ? "✓" : "✗"}</span>
@@ -220,7 +220,7 @@ export default function Editor() {
                   {isGroupedAnswers(t.answers) && (
                     <label className="flex items-center gap-2 text-xs text-text1">
                       Groups:
-                      <select className="input w-auto" value={t.matchMode} onChange={(e) => setTrack(i, { matchMode: e.target.value as "any" | "all" })}>
+                      <select className="input !w-auto max-w-full" value={t.matchMode} onChange={(e) => setTrack(i, { matchMode: e.target.value as "any" | "all" })}>
                         <option value="all">all required (artist AND title)</option>
                         <option value="any">one is enough</option>
                       </select>
