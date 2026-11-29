@@ -182,16 +182,16 @@ export default function Editor() {
             const vid = extractYoutubeId(t.youtubeUrl);
             return (
               <div key={t.key} className="panel space-y-3">
-                <div className="flex items-center gap-2">
-                  <span className="w-8 font-mono text-text1">#{i + 1}</span>
-                  <input className="input" placeholder="https://www.youtube.com/watch?v=…" value={t.youtubeUrl} onChange={(e) => setTrack(i, { youtubeUrl: e.target.value })} />
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="w-8 shrink-0 font-mono text-text1">#{i + 1}</span>
+                  <input className="input min-w-0 flex-1 basis-48" placeholder="https://www.youtube.com/watch?v=…" value={t.youtubeUrl} onChange={(e) => setTrack(i, { youtubeUrl: e.target.value })} />
                   <span title={vid ? "YouTube ID detected" : "URL not recognized"} className={vid ? "text-accent2" : "text-accent"}>{vid ? "✓" : "✗"}</span>
                   <button className="btn btn-ghost" aria-label="Move up" onClick={() => move(i, -1)}>↑</button>
                   <button className="btn btn-ghost" aria-label="Move down" onClick={() => move(i, 1)}>↓</button>
                   <button className="btn btn-ghost" aria-label="Duplicate" onClick={() => setForm((f) => ({ ...f, tracks: [...f.tracks.slice(0, i + 1), { ...t, key: uid() }, ...f.tracks.slice(i + 1)] }))}>⧉</button>
                   <button className="btn btn-ghost" aria-label="Delete" disabled={form.tracks.length === 1} onClick={() => setForm((f) => ({ ...f, tracks: f.tracks.filter((_, j) => j !== i) }))}>🗑</button>
                 </div>
-                <div className="grid gap-3 md:grid-cols-[1fr_90px_90px_110px]">
+                <div className="grid min-w-0 gap-3 sm:grid-cols-2 md:grid-cols-[minmax(0,1fr)_90px_90px_110px]">
                   <input className="input" placeholder="Title shown at reveal" value={t.displayTitle} onChange={(e) => setTrack(i, { displayTitle: e.target.value })} />
                   <label className="text-xs text-text1">Start (s)
                     <input type="number" min={0} className="input" value={t.startTime} onChange={(e) => setTrack(i, { startTime: Math.max(0, +e.target.value || 0) })} />
@@ -206,9 +206,9 @@ export default function Editor() {
                   </label>
                 </div>
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-center">
                     <input
-                      className="input"
+                      className="input min-w-0 flex-1"
                       placeholder="Accepted answers: Pokémon, Pokemon — groups: Daft Punk, Daftpunk ; One More Time, 1 more time"
                       value={t.answers}
                       onChange={(e) => setTrack(i, { answers: e.target.value })}
