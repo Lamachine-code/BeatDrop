@@ -77,7 +77,7 @@ export default function Home() {
         </div>
       )}
 
-      <div className="sticky top-[57px] z-30 -mx-5 flex flex-wrap items-center gap-2 bg-bg0/90 px-5 py-2 backdrop-blur">
+      <div className="sticky top-[57px] z-30 -mx-3 flex flex-wrap items-center gap-2 bg-bg0/90 px-3 py-2 backdrop-blur sm:-mx-5 sm:px-5">
         <span className="text-xs text-text1">Language</span>
         {["all", ...langs].map((l) => (
           <button key={l} className="chip" data-on={lang === l} onClick={() => setLang(l)}>{l === "all" ? "All" : l}</button>
