@@ -64,7 +64,11 @@ body {
   padding: 0.55rem 0.75rem; color: var(--color-text0); font-size: 0.9rem;
 }
 .input:focus { outline: 2px solid var(--color-accent2); outline-offset: 0; }
-.panel { background: var(--color-bg1); border-radius: 12px; padding: 1.25rem; }
+.panel { min-width: 0; background: var(--color-bg1); border-radius: 12px; padding: 1.25rem; }
+
+@media (max-width: 380px) {
+  .panel { padding: 0.9rem; }
+}
 .chip {
   border-radius: 999px; padding: 0.3rem 0.8rem; font-size: 0.8rem; background: var(--color-bg2);
   border: 1px solid transparent; cursor: pointer; color: var(--color-text1);
