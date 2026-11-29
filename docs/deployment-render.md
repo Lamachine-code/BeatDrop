@@ -5,7 +5,8 @@ BeatDrop is deployed as one Render Web Service from the repository root. Nginx i
 ## Render service
 
 - **Repository:** `Lamachine-code/BeatDrop`
-- **Branch:** `development`
+- **Production branch:** `main` (after the promotion PR is merged and Render is switched)
+- **Current branch before that switch:** `development`
 - **Runtime:** Docker
 - **Root Directory:** leave empty (repository root)
 - **Dockerfile Path:** `Dockerfile`
