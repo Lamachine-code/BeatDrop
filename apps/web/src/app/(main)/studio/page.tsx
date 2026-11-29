@@ -89,7 +89,7 @@ export default function Studio() {
         <input
           type="file"
           accept="application/json,.json"
-          className="text-sm"
+          className="block w-full min-w-0 max-w-full text-sm"
           onChange={async (e) => { const f = e.target.files?.[0]; if (f) setJson(await f.text()); }}
         />
         <textarea className="input h-48 font-mono text-xs" value={json} onChange={(e) => setJson(e.target.value)} placeholder='{ "schemaVersion": 1, "title": "…", "tracks": [ … ] }' />
