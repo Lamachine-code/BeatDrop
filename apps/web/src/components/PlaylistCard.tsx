@@ -23,7 +23,7 @@ export function PlaylistCard({ p }: { p: PlaylistSummary }) {
   return (
     <Link href={`/b/${p.id}`} className="group block overflow-hidden rounded-xl bg-bg1 transition duration-200 hover:scale-[1.04] hover:shadow-[0_12px_40px_-12px_rgba(255,46,99,0.45)]">
       <div className={`relative flex aspect-[4/3] items-end bg-gradient-to-br p-3 ${GRADIENTS[p.category] ?? GRADIENTS.other}`}>
-        <span className="font-display text-3xl leading-none text-white drop-shadow">{p.title}</span>
+        <span className="break-words font-display text-2xl leading-none text-white drop-shadow sm:text-3xl">{p.title}</span>
         <span className="absolute right-2 top-2 rounded-full bg-black/40 px-2 py-0.5 text-xs">{p.language}</span>
       </div>
       <div className="space-y-1 p-3 text-xs text-text1">
