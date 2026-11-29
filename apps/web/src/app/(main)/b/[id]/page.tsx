@@ -23,9 +23,9 @@ export default function PlaylistPage() {
   return (
     <div className="space-y-8">
       <section className={`rounded-2xl bg-gradient-to-br p-8 ${GRADIENTS[p.category] ?? GRADIENTS.other}`}>
-        <h1 className="font-display text-6xl leading-none md:text-7xl">{p.title}</h1>
+        <h1 className="break-words font-display text-4xl leading-none sm:text-6xl md:text-7xl">{p.title}</h1>
         {p.description && <p className="mt-3 max-w-2xl text-white/85">{p.description}</p>}
-        <p className="mt-3 flex items-center gap-3 text-sm text-white/80">
+        <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-white/80">
           {CATEGORY_LABELS[p.category as Category]} · {p.tracks.length} tracks · {p.language} · <Dots n={p.difficulty} />
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
@@ -48,9 +48,9 @@ export default function PlaylistPage() {
         {!p.isOwner && <p className="mb-3 text-sm text-text1">Titles remain hidden so they do not spoil the game.</p>}
         <ol className="divide-y divide-white/5">
           {p.tracks.map((t, i) => (
-            <li key={t.id} className="flex items-center gap-4 py-2 text-sm">
+            <li key={t.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-sm">
               <span className="w-8 text-text1 tabular-nums">{i + 1}</span>
-              <span className="flex-1">{p.isOwner ? t.displayTitle : "Mystery track"}</span>
+              <span className="min-w-0 flex-1 break-words">{p.isOwner ? t.displayTitle : "Mystery track"}</span>
               {!t.embeddable && <span className="text-xs text-gold">not embeddable</span>}
               <span className="text-text1 tabular-nums">{t.duration} s</span>
             </li>
