@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -18,6 +18,8 @@ export function Header() {
   const path = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const user = data?.user;
+
+  useEffect(() => setMenuOpen(false), [path]);
 
   const navLinks = (mobile = false) => NAV.map((n) => {
     const on = n.href === "/" ? path === "/" : path.startsWith(n.href);
@@ -81,8 +83,8 @@ export function Header() {
         </div>
       </div>
 
-      {menuOpen && (
-        <nav id="mobile-navigation" aria-label="Mobile navigation" className="border-t border-white/5 bg-bg0 px-3 py-3 md:hidden">
+      {(
+        <nav id="mobile-navigation" aria-label="Mobile navigation" className={`border-t border-white/5 bg-bg0 px-3 py-3 md:hidden ${menuOpen ? "block" : "hidden"}`}>
           <div className="mx-auto flex max-w-7xl flex-col gap-1">
             {navLinks(true)}
           </div>
