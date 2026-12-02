@@ -20,7 +20,7 @@ function Row({ title, items }: { title: string; items: PlaylistSummary[] }) {
       <h2 className="font-display text-3xl tracking-wide">{title}</h2>
       <div
         ref={viewportRef}
-        className="overflow-x-auto overflow-y-hidden overscroll-x-contain py-3 -my-3 cursor-grab active:cursor-grabbing select-none"
+        className="playlist-scrollbar-hidden overflow-x-auto overflow-y-hidden overscroll-x-contain py-3 -my-3 cursor-grab active:cursor-grabbing select-none"
         onPointerDown={(event) => {
           if (event.pointerType !== "mouse" || event.button !== 0) return;
           dragRef.current = {
@@ -29,7 +29,6 @@ function Row({ title, items }: { title: string; items: PlaylistSummary[] }) {
             startScrollLeft: event.currentTarget.scrollLeft,
             moved: false,
           };
-          event.currentTarget.setPointerCapture(event.pointerId);
         }}
         onPointerMove={(event) => {
           const drag = dragRef.current;
@@ -40,7 +39,9 @@ function Row({ title, items }: { title: string; items: PlaylistSummary[] }) {
         }}
         onPointerUp={stopDragging}
         onPointerCancel={stopDragging}
-        onLostPointerCapture={stopDragging}
+        onPointerLeave={() => {
+          if (dragRef.current.active) stopDragging();
+        }}
         onClickCapture={(event) => {
           if (!dragRef.current.moved) return;
           event.preventDefault();
