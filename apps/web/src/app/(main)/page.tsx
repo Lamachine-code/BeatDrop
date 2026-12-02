@@ -1,20 +1,54 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
-import useEmblaCarousel from "embla-carousel-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { CATEGORIES, CATEGORY_LABELS } from "@beatdrop/shared";
 import { Dots, GRADIENTS, PlaylistCard } from "@/components/PlaylistCard";
 import { api, type PlaylistSummary } from "@/lib/api";
 
 function Row({ title, items }: { title: string; items: PlaylistSummary[] }) {
-  const [ref] = useEmblaCarousel({ dragFree: true, align: "start", containScroll: "trimSnaps" });
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef({ active: false, startX: 0, startScrollLeft: 0, moved: false });
   if (!items.length) return null;
+
+  const stopDragging = () => {
+    dragRef.current.active = false;
+  };
+
   return (
     <section className="space-y-3">
       <h2 className="font-display text-3xl tracking-wide">{title}</h2>
-      <div ref={ref} className="overflow-hidden py-3 -my-3">
-        <div className="flex gap-4">
+      <div
+        ref={viewportRef}
+        className="overflow-x-auto overflow-y-hidden overscroll-x-contain py-3 -my-3 cursor-grab active:cursor-grabbing select-none"
+        onPointerDown={(event) => {
+          if (event.pointerType !== "mouse" || event.button !== 0) return;
+          dragRef.current = {
+            active: true,
+            startX: event.clientX,
+            startScrollLeft: event.currentTarget.scrollLeft,
+            moved: false,
+          };
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerMove={(event) => {
+          const drag = dragRef.current;
+          if (!drag.active) return;
+          const delta = event.clientX - drag.startX;
+          if (Math.abs(delta) > 4) drag.moved = true;
+          if (drag.moved) event.currentTarget.scrollLeft = drag.startScrollLeft - delta;
+        }}
+        onPointerUp={stopDragging}
+        onPointerCancel={stopDragging}
+        onLostPointerCapture={stopDragging}
+        onClickCapture={(event) => {
+          if (!dragRef.current.moved) return;
+          event.preventDefault();
+          event.stopPropagation();
+          dragRef.current.moved = false;
+        }}
+      >
+        <div className="flex w-max gap-4">
           {items.map((p) => (
             <div key={p.id} className="w-56 shrink-0">
               <PlaylistCard p={p} />
