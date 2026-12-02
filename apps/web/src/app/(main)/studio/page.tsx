@@ -51,8 +51,8 @@ export default function Studio() {
 
   return (
     <div className="space-y-8">
-      <div className="flex items-center justify-between">
-        <h1 className="font-display text-5xl">My music quizzes</h1>
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h1 className="font-display text-4xl sm:text-5xl">My music quizzes</h1>
         <Link href="/studio/new" className="btn btn-primary">+ New music quiz</Link>
       </div>
 
@@ -61,15 +61,23 @@ export default function Studio() {
         {list?.length === 0 && <p className="text-text1">No music quizzes yet: create one or import a JSON file below.</p>}
         <ul className="divide-y divide-white/5">
           {list?.map((p) => (
-            <li key={p.id} className="flex flex-wrap items-center gap-3 py-3">
+            <li key={p.id} className="flex min-w-0 flex-col gap-3 py-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0 flex-1">
-                <Link href={`/b/${p.id}`} className="font-semibold hover:text-accent2">{p.title}</Link>
-                <div className="text-xs text-text1">{p.trackCount} tracks · {p.language} · {p.visibility}</div>
+                <Link href={`/b/${p.id}`} className="break-words font-semibold hover:text-accent2">{p.title}</Link>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text1">
+                  <span>{p.trackCount} tracks</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{p.language}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{p.visibility}</span>
+                </div>
               </div>
-              <Link href={`/live?playlist=${p.id}`} className="btn btn-primary">▶ Live</Link>
-              <Link href={`/studio/${p.id}`} className="btn">Edit</Link>
-              <button className="btn btn-ghost" onClick={() => exportJson(p)}>Export</button>
-              <button className="btn btn-ghost" onClick={() => confirm(`Delete "${p.title}"?`) && del.mutate(p.id)}>Delete</button>
+              <div className="grid w-full grid-cols-2 gap-2 sm:w-auto sm:flex sm:flex-wrap sm:justify-end">
+                <Link href={`/live?playlist=${p.id}`} className="btn btn-primary">▶ Live</Link>
+                <Link href={`/studio/${p.id}`} className="btn">Edit</Link>
+                <button className="btn btn-ghost" onClick={() => exportJson(p)}>Export</button>
+                <button className="btn btn-ghost" onClick={() => confirm(`Delete "${p.title}"?`) && del.mutate(p.id)}>Delete</button>
+              </div>
             </li>
           ))}
         </ul>
@@ -81,7 +89,7 @@ export default function Studio() {
         <input
           type="file"
           accept="application/json,.json"
-          className="text-sm"
+          className="block w-full min-w-0 max-w-full text-sm"
           onChange={async (e) => { const f = e.target.files?.[0]; if (f) setJson(await f.text()); }}
         />
         <textarea className="input h-48 font-mono text-xs" value={json} onChange={(e) => setJson(e.target.value)} placeholder='{ "schemaVersion": 1, "title": "…", "tracks": [ … ] }' />
