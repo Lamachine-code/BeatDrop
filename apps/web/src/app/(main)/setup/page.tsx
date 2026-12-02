@@ -8,8 +8,8 @@ import { useHostSocket } from "@/lib/useHostSocket";
 function Step({ n, title, done, children }: { n: number; title: string; done?: boolean; children: React.ReactNode }) {
   return (
     <section className="panel space-y-3">
-      <h2 className="flex items-center gap-3 font-display text-3xl tracking-wide">
-        <span className={`grid size-7 shrink-0 place-items-center rounded-full text-sm font-sans ${done ? "bg-accent2 text-black" : "bg-bg2"}`}>{done ? "✓" : n}</span>
+      <h2 className="flex items-center gap-3 font-display text-2xl tracking-wide">
+        <span className={`grid size-8 shrink-0 place-items-center rounded-full text-base font-sans ${done ? "bg-accent2 text-black" : "bg-bg2"}`}>{done ? "✓" : n}</span>
         {title}
       </h2>
       {children}
