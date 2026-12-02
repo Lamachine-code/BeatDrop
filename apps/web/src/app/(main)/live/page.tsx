@@ -67,7 +67,7 @@ function Dashboard() {
 
   const overlayOk = (presence?.overlayCount ?? 0) > 0;
   const Status = (
-    <div className="flex flex-wrap items-center gap-4 text-sm">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 text-sm">
       <span className={connected ? "text-accent2" : "text-accent"}>{connected ? "● Server connected" : `● Server disconnected${connectError ? ` (${connectError})` : ""}`}</span>
       <span className={overlayOk ? "text-accent2" : "text-gold"}>{overlayOk ? `● Overlay connected (${presence?.overlayCount})` : "● No overlay connected: no audio will play"}</span>
       <span className={presence?.chat === "connected" ? "text-accent2" : presence?.chat === "error" ? "text-accent" : "text-gold"}>
@@ -109,11 +109,11 @@ function Dashboard() {
   const delayValue = delay ?? s.streamDelayMs;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center gap-4 rounded-xl bg-bg1 px-5 py-3">
+    <div className="min-w-0 space-y-4">
+      <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-3 rounded-xl bg-bg1 px-4 py-3 sm:px-5">
         <span className="rounded-full bg-accent px-3 py-1 text-xs font-bold" style={{ animation: "pulse-ring 2s infinite" }}>● LIVE</span>
-        <h1 className="font-display text-3xl">{snap.playlistTitle}</h1>
-        <span className="text-text1">Track {Math.max(snap.index + 1, 0)} / {snap.total}</span>
+        <h1 className="min-w-0 break-words font-display text-2xl sm:text-3xl">{snap.playlistTitle}</h1>
+        <span className="text-sm text-text1">Track {Math.max(snap.index + 1, 0)} / {snap.total}</span>
         <span className="rounded-full bg-bg2 px-3 py-1 text-sm">{PHASE_LABEL[snap.state]}</span>
         <div className="flex-1" />
         {snap.state === "ENDED" ? (
@@ -124,11 +124,11 @@ function Dashboard() {
       </div>
       {Status}
 
-      <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
-        <div className="space-y-4">
+      <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="min-w-0 space-y-4">
           <section className="panel space-y-4">
-            <div className="flex items-center gap-6">
-              <div className="grid size-28 place-items-center rounded-full border-4 border-bg2 font-mono text-4xl tabular-nums" style={{ borderColor: inRound && remaining <= 5 && snap.state === "PLAYING" ? "var(--color-accent)" : undefined }}>
+            <div className="flex min-w-0 flex-wrap items-center gap-4 sm:gap-6">
+              <div className="grid size-24 shrink-0 place-items-center rounded-full sm:size-28 border-4 border-bg2 font-mono text-4xl tabular-nums" style={{ borderColor: inRound && remaining <= 5 && snap.state === "PLAYING" ? "var(--color-accent)" : undefined }}>
                 {snap.state === "COUNTDOWN" ? Math.max(0, Math.ceil(((snap.round?.playAtServerTs ?? 0) - serverNow()) / 1000)) : inRound ? remaining : "–"}
               </div>
               <div className="min-w-0 flex-1 space-y-1">
@@ -167,10 +167,10 @@ function Dashboard() {
           <section className="panel grid gap-4 md:grid-cols-2">
             <div className="space-y-2">
               <div className="text-sm text-text1">Transition between rounds (A)</div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button className="chip" data-on={s.transition === "manual"} onClick={() => send("host:settings.update", { transition: "manual" })}>Manual</button>
                 <button className="chip" data-on={s.transition === "auto"} onClick={() => send("host:settings.update", { transition: "auto" })}>Auto</button>
-                <select className="input w-auto" value={s.autoDelaySec} onChange={(e) => send("host:settings.update", { autoDelaySec: +e.target.value })}>
+                <select className="input !w-auto max-w-full" value={s.autoDelaySec} onChange={(e) => send("host:settings.update", { autoDelaySec: +e.target.value })}>
                   {[5, 8, 12, 20].map((n) => <option key={n} value={n}>{n} s</option>)}
                 </select>
               </div>
@@ -194,35 +194,35 @@ function Dashboard() {
             <section className="panel space-y-2">
               <div className="text-sm text-text1">Test chat (simulate viewers without a Twitch live stream)</div>
               <form
-                className="flex gap-2"
+                className="flex flex-wrap gap-2"
                 onSubmit={(e) => { e.preventDefault(); if (chatText.trim()) { send("host:fakechat", { name: chatName || "viewer_test", text: chatText }); setChatText(""); } }}
               >
-                <input className="input w-40" value={chatName} onChange={(e) => setChatName(e.target.value)} aria-label="Username" />
-                <input className="input" placeholder="Type an answer…" value={chatText} onChange={(e) => setChatText(e.target.value)} aria-label="Message" />
+                <input className="input min-w-0 w-full sm:w-40" value={chatName} onChange={(e) => setChatName(e.target.value)} aria-label="Username" />
+                <input className="input min-w-0 flex-1" placeholder="Type an answer…" value={chatText} onChange={(e) => setChatText(e.target.value)} aria-label="Message" />
                 <button className="btn" type="submit">Send</button>
               </form>
             </section>
           )}
 
-          <section className="panel flex flex-wrap items-center gap-2 text-sm">
+          <section className="panel flex min-w-0 flex-wrap items-center gap-2 text-sm">
             <span className="text-text1">OBS overlay URL:</span>
-            <code className="flex-1 truncate rounded bg-bg2 px-2 py-1">{me.overlayUrl}</code>
+            <code className="min-w-0 flex-1 truncate rounded bg-bg2 px-2 py-1">{me.overlayUrl}</code>
             <button className="btn btn-ghost" onClick={async () => { await navigator.clipboard.writeText(me.overlayUrl ?? ""); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? "Copied ✓" : "Copy"}</button>
           </section>
         </div>
 
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <section className="panel">
             <h2 className="mb-3 font-display text-2xl tracking-wide">Leaderboard</h2>
             {snap.leaderboard.length === 0 && <p className="text-sm text-text1">No points yet.</p>}
             <ol className="space-y-1">
               {snap.leaderboard.map((e) => (
-                <li key={e.userId} className="flex items-center gap-3 text-sm">
-                  <span className="w-6 text-text1 tabular-nums">{e.rank}</span>
+                <li key={e.userId} className="flex min-w-0 items-center gap-2 text-sm sm:gap-3">
+                  <span className="w-6 shrink-0 text-text1 tabular-nums">{e.rank}</span>
                   <span className="flex-1 truncate">{e.rank === 1 ? "🥇 " : e.rank === 2 ? "🥈 " : e.rank === 3 ? "🥉 " : ""}{e.name}</span>
                   {e.delta > 0 && <span className="text-accent2">▲{e.delta}</span>}
                   {e.delta < 0 && <span className="text-accent">▼{-e.delta}</span>}
-                  <span className="font-mono tabular-nums">{e.points}</span>
+                  <span className="shrink-0 font-mono tabular-nums">{e.points}</span>
                 </li>
               ))}
             </ol>
@@ -231,7 +231,7 @@ function Dashboard() {
             <h2 className="mb-3 font-display text-2xl tracking-wide">Correct answers</h2>
             <ul className="max-h-72 space-y-1 overflow-auto text-sm">
               {(snap.host?.feed ?? []).map((w, i) => (
-                <li key={`${w.userId}-${i}`} className="flex gap-2"><span className="text-accent2">✓</span><span className="flex-1 truncate">{w.name}</span><span className="font-mono">+{w.points}</span><span className="text-text1">({(w.elapsedMs / 1000).toFixed(1)} s)</span></li>
+                <li key={`${w.userId}-${i}`} className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1"><span className="text-accent2">✓</span><span className="flex-1 truncate">{w.name}</span><span className="font-mono">+{w.points}</span><span className="shrink-0 text-text1">({(w.elapsedMs / 1000).toFixed(1)} s)</span></li>
               ))}
             </ul>
           </section>
@@ -245,9 +245,9 @@ function Dashboard() {
 function ToastList() {
   const toasts = useLive((s) => s.toasts).filter((t) => t.level !== "ok");
   return (
-    <div className="fixed bottom-4 right-4 z-50 space-y-2" role="status" aria-live="polite">
+    <div className="fixed bottom-4 right-4 z-50 max-w-[calc(100vw-2rem)] space-y-2" role="status" aria-live="polite">
       {toasts.map((t) => (
-        <div key={t.id} className={`rounded-lg px-4 py-2 text-sm shadow-lg ${t.level === "error" ? "bg-accent text-white" : t.level === "warn" ? "bg-gold text-black" : "bg-bg2"}`}>{t.text}</div>
+        <div key={t.id} className={`break-words rounded-lg px-4 py-2 text-sm shadow-lg ${t.level === "error" ? "bg-accent text-white" : t.level === "warn" ? "bg-gold text-black" : "bg-bg2"}`}>{t.text}</div>
       ))}
     </div>
   );
