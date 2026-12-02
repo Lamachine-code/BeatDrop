@@ -74,3 +74,13 @@ body {
   border: 1px solid transparent; cursor: pointer; color: var(--color-text1);
 }
 .chip[data-on="true"] { background: color-mix(in srgb, var(--color-accent) 18%, transparent); color: white; border-color: var(--color-accent); }
+
+
+/* Keep horizontal playlist scrolling available without showing a scrollbar. */
+.playlist-scrollbar-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.playlist-scrollbar-hidden::-webkit-scrollbar {
+  display: none;
+}
