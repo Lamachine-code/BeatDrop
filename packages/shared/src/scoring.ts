@@ -27,3 +27,17 @@ export function computeScore(i: ScoreInput): number {
   const streak = cfg.streakBonus ? Math.min(50, i.previousStreak * 10) : 0;
   return Math.round((cfg.basePoints + speed + first + streak) * i.difficultyMultiplier);
 }
+
+
+/**
+ * Competition ranking for scores already sorted in descending point order.
+ * Players with equal points share a rank; the next rank skips their positions
+ * (1, 1, 3). Secondary display ordering must not break a points tie.
+ */
+export function competitionRanks(sortedPoints: readonly number[]): number[] {
+  let rank = 0;
+  return sortedPoints.map((points, index) => {
+    if (index === 0 || points !== sortedPoints[index - 1]) rank = index + 1;
+    return rank;
+  });
+}
