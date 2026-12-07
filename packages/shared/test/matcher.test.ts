@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isCorrect, normalize, computeScore } from "../src";
+import { isCorrect, normalize, computeScore, competitionRanks } from "../src";
 
 describe("normalize", () => {
   it("retire accents, ponctuation, articles", () => {
@@ -39,4 +39,17 @@ describe("computeScore", () => {
   it("pas de bonus rapidité en grace", () => expect(computeScore({ ...base, inGrace: true })).toBe(150));
   it("série plafonnée à +50", () => expect(computeScore({ ...base, rank: 2, elapsedMs: 30000, previousStreak: 9 })).toBe(150));
   it("tout le monde peut gagner", () => expect(computeScore({ ...base, cfg: { ...cfg, everyoneCanWin: true }, rank: 5 })).toBe(100));
+});
+
+
+describe("competitionRanks", () => {
+  it("shares ranks for equal points and skips the following position", () => {
+    expect(competitionRanks([300, 300, 200, 100, 100])).toEqual([1, 1, 3, 4, 4]);
+  });
+  it("does not treat different point totals as ties", () => {
+    expect(competitionRanks([250, 200, 150])).toEqual([1, 2, 3]);
+  });
+  it("handles an empty leaderboard", () => {
+    expect(competitionRanks([])).toEqual([]);
+  });
 });
