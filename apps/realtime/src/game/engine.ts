@@ -1,5 +1,5 @@
 import {
-  computeScore, difficultyMultiplier, isCorrect,
+  computeScore, competitionRanks, difficultyMultiplier, isCorrect,
   type Accepted, type LeaderboardEntry, type Phase, type RevealInfo, type Settings, type Snapshot, type Winner,
 } from "@beatdrop/shared";
 
@@ -161,7 +161,14 @@ export class GameSession {
 
   // ───────── Cycle d'une manche ─────────
   private rankedScores(): UserScore[] {
+    // Secondary ordering is only for stable display; rank is based on points alone.
     return [...this.scores.values()].sort((a, b) => b.points - a.points || b.correct - a.correct || a.name.localeCompare(b.name));
+  }
+
+  private rankedScoresWithRanks() {
+    const scores = this.rankedScores();
+    const ranks = competitionRanks(scores.map((score) => score.points));
+    return scores.map((score, index) => ({ score, rank: ranks[index] }));
   }
 
   private beginRound() {
@@ -169,7 +176,7 @@ export class GameSession {
     this.index += 1;
     if (this.index >= this.total) return this.end();
 
-    this.prevRanks = new Map(this.rankedScores().map((s, i) => [s.userId, i + 1]));
+    this.prevRanks = new Map(this.rankedScoresWithRanks().map(({ score, rank }) => [score.userId, rank]));
     this.roundWinners = [];
     this.roundChatters.clear();
     this.answered.clear();
@@ -266,8 +273,8 @@ export class GameSession {
       const s = this.scores.get(u.id);
       this.hooks.sendChat(s ? `@${u.name}: ${s.points} pts (${s.correct} correct answer(s))` : `@${u.name}: no points yet, your turn to play!`);
     } else if (name === "!top") {
-      const top = this.rankedScores().slice(0, 5);
-      this.hooks.sendChat(top.length ? "🏆 " + top.map((s, i) => `${i + 1}. ${s.name} (${s.points})`).join(" · ") : "No points yet.");
+      const top = this.rankedScoresWithRanks().slice(0, 5);
+      this.hooks.sendChat(top.length ? "🏆 " + top.map(({ score, rank }) => `${rank}. ${score.name} (${score.points})`).join(" · ") : "No points yet.");
     } else if (name === "!skip" && (u.isMod || u.isBroadcaster) && this.inRound) {
       this.next();
     } else if (name === "!hint" && this.showHint()) {
@@ -314,14 +321,14 @@ export class GameSession {
 
   // ───────── Lecture ─────────
   leaderboard(limit = 10): LeaderboardEntry[] {
-    return this.rankedScores().slice(0, limit).map((s, i) => ({
+    return this.rankedScoresWithRanks().slice(0, limit).map(({ score: s, rank }) => ({
       userId: s.userId,
       name: s.name,
       points: s.points,
       correct: s.correct,
       streak: s.lastCorrectRound >= this.index - 1 ? s.streak : 0,
-      rank: i + 1,
-      delta: this.prevRanks.has(s.userId) ? this.prevRanks.get(s.userId)! - (i + 1) : 0,
+      rank,
+      delta: this.prevRanks.has(s.userId) ? this.prevRanks.get(s.userId)! - rank : 0,
     }));
   }
 
